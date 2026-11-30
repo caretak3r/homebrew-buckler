@@ -7,8 +7,8 @@
 #   xattr -dr com.apple.quarantine /Applications/Buckler.app
 
 cask "buckler" do
-  version "0.6.0"
-  sha256 "12a343db1789f21b13a68d9597c0d9dada18bb2ff6a2d489c0c095a4ba117ef2"
+  version "0.7.0"
+  sha256 "9f486cb320c50bc0ec2af7f270a501902bda3e7131c06d0061a08e0422b9e055"
 
   url "https://github.com/caretak3r/homebrew-buckler/releases/download/v#{version}/Buckler-#{version}.zip"
   name "Buckler"
