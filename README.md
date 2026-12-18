@@ -29,11 +29,30 @@ To update, run `brew upgrade --cask caretak3r/buckler/buckler`, then run the `xa
 ## What Buckler does
 
 - It makes one inventory of Homebrew, npm (npm, pnpm, yarn, bun), pip, uv and pipx, Cargo, Go, RubyGems, VS Code and Cursor extensions, Docker images, and host artifacts: LaunchAgents, `.pth` files, `authorized_keys` and shell rc files.
-- It pulls threat intelligence from OSV, GitHub Advisories, CISA KEV, RSS feeds and local indicator files. Providers are plain TOML.
+- It pulls threat intelligence from OSV, GitHub Advisories, CISA KEV, the Aikido malware lists, SOFA, `brew vulns`, the VS Code and Open VSX extension blocklists, RSS feeds and local indicator files. Providers are plain TOML.
 - It matches deterministically. The LLM extracts indicators from news and writes summaries. It never decides a finding and never sees your inventory.
 - It puts each finding in one of five tiers: compromised, exploited, vulnerable, host change and advisory. A compromised finding gives a notification immediately.
 - For each finding, you can quarantine (reversible), delete, update, snooze, or dispatch a task to a coding agent.
 - Your inventory stays on your Mac. API keys stay in the Keychain.
+
+## How it works
+
+```mermaid
+flowchart LR
+  L["Locators<br/>Homebrew, npm, pip, Cargo,<br/>Go, gems, extensions,<br/>Docker, host files"] --> I[("Inventory")]
+  P["Providers<br/>OSV, GitHub, CISA KEV,<br/>Aikido, SOFA, RSS ..."] --> T[("Intel")]
+  I --> M{"Matcher"}
+  T --> M
+  M --> F["Findings<br/>in five tiers"]
+  F --> S["Status menu and<br/>notifications"]
+  F --> A["Actions<br/>quarantine, delete,<br/>update, snooze, dispatch"]
+```
+
+1. **Scan.** Locators read package folders, manifests and lock files on your Mac. Buckler scans every 6 hours, and again when files in your home folder change.
+2. **Pull.** Providers download feeds on their own interval. A provider that must send package names to a service is off by default.
+3. **Match.** The matcher compares package names and versions with the intel. The same input always gives the same findings.
+4. **Tell.** The status menu shows a count for each tier. A new finding of tier vulnerable or higher gives a notification. You can change this level in Settings.
+5. **Act.** The Findings window shows the evidence, the path and the fix for each finding. When the package is updated or removed, the next scan closes the finding.
 
 ## Screenshots
 
